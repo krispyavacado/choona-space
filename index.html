@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choona Space | Functional Nutrition by Malika</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & DM Sans (Clean Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        limestone: '#F4F1EA',
+                        plaster: '#E8E2D5',
+                        clay: '#9E6B52',
+                        'clay-dark': '#835640',
+                        charcoal: '#2C2E2A',
+                        sage: '#6B7465',
+                        'sage-light': '#D9DDD5',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tactile Limewash Grain Overlay */
+        body {
+            background-color: #F4F1EA;
+            color: #2C2E2A;
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .limewash-texture {
+            position: relative;
+        }
+        
+        .limewash-texture::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .limewash-surface {
+            background: radial-gradient(circle at 20% 25%, #EFECE3 0%, #E8E2D5 55%, #E0D9CA 100%);
+        }
+
+        /* Subtle Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Organic Architectural Card Strata */
+        .strata-bg {
+            background: linear-gradient(175deg, #EAE4D7 0%, #DDD5C4 35%, #CFC4AE 62%, #B9A791 82%, #9E6B52 100%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F1EA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CFC7B8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9E6B52;
+        }
+
+        /* Tab Transition */
+        .tab-panel {
+            animation: fadeInSoft 0.45s ease forwards;
+        }
+
+        @keyframes fadeInSoft {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="limewash-texture antialiased selection:bg-clay/20 selection:text-charcoal">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 bg-limestone/85 backdrop-blur-md border-b border-charcoal/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+            <!-- Brand Wordmark -->
+            <a href="#" class="flex items-center gap-3 group">
+                <svg class="w-7 h-7 text-clay transition-transform duration-700 group-hover:rotate-12" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d="M18 4C10.268 4 4 10.268 4 18C4 25.732 10.268 32 18 32C25.732 32 32 25.732 32 18" stroke-linecap="round"/>
+                    <path d="M8 19C13 17 18 22 25 18C28 16.2 30 14 31 12" stroke-linecap="round"/>
+                    <path d="M10 24C14 23 19 26 24 23" stroke-linecap="round"/>
+                    <circle cx="26" cy="9" r="1.5" fill="currentColor" stroke="none"/>
+                </svg>
+                <div class="flex flex-col leading-none">
+                    <span class="font-serif text-2xl tracking-[0.22em] text-charcoal font-normal">CHOONA</span>
+                    <span class="text-[9px] uppercase tracking-[0.3em] text-sage mt-0.5">Space · By Malika</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm tracking-wide text-charcoal/80">
+                <a href="#philosophy" class="hover:text-clay transition-colors">Philosophy</a>
+                <a href="#approach" class="hover:text-clay transition-colors">Approach</a>
+                <a href="#about" class="hover:text-clay transition-colors">About Malika</a>
+                <a href="#offerings" class="hover:text-clay transition-colors">Offerings</a>
+                <a href="#contact" class="hover:text-clay transition-colors">Contact</a>
+            </nav>
+
+            <!-- Primary CTA -->
+            <div class="hidden md:block">
+                <button onclick="openModal('Discovery Call')" class="px-6 py-2.5 rounded-full bg-charcoal text-limestone text-xs uppercase tracking-[0.16em] hover:bg-clay transition-all duration-300 shadow-sm">
+                    Book a Discovery Call
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 text-charcoal focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 16.5h16.5" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-limestone border-b border-charcoal/10 px-6 py-6 space-y-4">
+            <a href="#philosophy" class="block text-base font-serif text-charcoal hover:text-clay" onclick="closeMobileMenu()">Philosophy</a>
+            <a href="#approach" class="block text-base font-serif text-charcoal hover:text-clay" onclick="closeMobileMenu()">Approach</a>
+            <a href="#about" class="block text-base font-serif text-charcoal hover:text-clay" onclick="closeMobileMenu()">About Malika</a>
+            <a href="#offerings" class="block text-base font-serif text-charcoal hover:text-clay" onclick="closeMobileMenu()">Offerings</a>
+            <a href="#contact" class="block text-base font-serif text-charcoal hover:text-clay" onclick="closeMobileMenu()">Contact</a>
+            <button onclick="closeMobileMenu(); openModal('Discovery Call');" class="w-full mt-2 px-6 py-3 rounded-full bg-charcoal text-limestone text-xs uppercase tracking-[0.16em]">
+                Book a Discovery Call
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 px-6 md:px-10 max-w-7xl mx-auto z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <!-- Hero Copy -->
+            <div class="lg:col-span-7 space-y-8 reveal active">
+                <div class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-sage">
+                    <span class="w-8 h-px bg-clay/60"></span>
+                    Functional Nutrition & Root-Cause Architecture
+                </div>
+
+                <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-light leading-[1.06] text-charcoal tracking-tight">
+                    The Foundation of <span class="italic text-clay font-normal">Wellbeing.</span>
+                </h1>
+
+                <p class="text-base md:text-lg text-charcoal/75 leading-relaxed max-w-xl font-light">
+                    In Hindi, <em class="font-serif text-xl text-charcoal">choona</em> means limestone—mineral-rich soil, nourishing food, and enduring building material. At Choona Space, Malika guides you back to the earth beneath your symptoms to uncover the root cause of your health.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                    <a href="#offerings" class="px-8 py-4 rounded-full bg-charcoal text-limestone text-xs uppercase tracking-[0.18em] text-center hover:bg-clay transition-all duration-300 shadow-sm">
+                        Explore Offerings
+                    </a>
+                    <a href="#philosophy" class="px-8 py-4 rounded-full border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.18em] text-center hover:border-clay hover:text-clay transition-all duration-300">
+                        The Choona Philosophy
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tactile Architectural Limestone Card -->
+            <div class="lg:col-span-5 reveal active" style="transition-delay: 150ms;">
+                <div class="relative mx-auto max-w-md aspect-[4/5] rounded-t-[180px] rounded-b-[24px] overflow-hidden strata-bg shadow-[0_24px_60px_-20px_rgba(44,46,42,0.2)] p-8 flex flex-col justify-between border border-charcoal/5">
+                    <!-- Subtle Organic SVG Strata Lines -->
+                    <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" viewBox="0 0 400 500" fill="none" preserveAspectRatio="none">
+                        <path d="M-10 130 C 90 100, 180 160, 290 120 C 350 98, 390 110, 410 125" stroke="#2C2E2A" stroke-width="0.8"/>
+                        <path d="M-10 210 C 70 240, 200 180, 310 220 C 360 238, 390 225, 410 210" stroke="#2C2E2A" stroke-width="0.6"/>
+                        <path d="M-10 300 C 110 270, 220 340, 320 290 C 370 265, 395 280, 410 295" stroke="#2C2E2A" stroke-width="0.8"/>
+                        <path d="M-10 380 C 80 410, 190 360, 300 395 C 355 412, 390 395, 410 385" stroke="#F4F1EA" stroke-width="0.7" opacity="0.6"/>
+                        <circle cx="200" cy="145" r="56" stroke="#2C2E2A" stroke-width="0.5" stroke-dasharray="3 4"/>
+                    </svg>
+
+                    <div class="relative z-10 flex justify-between items-start text-[10px] uppercase tracking-[0.28em] text-charcoal/70 pt-6">
+                        <span>CaCO₃</span>
+                        <span>Earth · Food · Form</span>
+                    </div>
+
+                    <div class="relative z-10 text-center my-auto px-4">
+                        <p class="font-serif italic text-2xl sm:text-3xl text-charcoal leading-snug">
+                            “When we nourish the soil of the body, the architecture of health restores itself.”
+                        </p>
+                    </div>
+
+                    <div class="relative z-10 border-t border-limestone/40 pt-4 flex items-center justify-between text-limestone/90 text-xs tracking-wider">
+                        <span class="font-serif text-lg tracking-[0.15em]">choona</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em]">Est. Soil to Cell</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PHILOSOPHY ("WHY CHOONA?") ==================== -->
+    <section id="philosophy" class="py-24 md:py-32 px-6 md:px-10 limewash-surface border-y border-charcoal/5 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-2xl mb-16 md:mb-20 reveal">
+                <p class="text-xs uppercase tracking-[0.25em] text-clay mb-4">Why Choona?</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-light text-charcoal leading-tight">
+                    Limestone holds memory, minerals, and structure. <span class="italic">So does your body.</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                <!-- Pillar 01 -->
+                <div class="group bg-limestone/80 rounded-3xl p-8 md:p-10 border border-charcoal/5 hover:border-clay/30 transition-all duration-500 reveal">
+                    <div class="flex items-center justify-between mb-8">
+                        <span class="font-serif text-4xl text-clay/60 font-light">01</span>
+                        <svg class="w-8 h-8 text-sage" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <path d="M4 22C8 19 12 24 16 20C20 16 24 21 28 18" stroke-linecap="round"/>
+                            <path d="M4 26C9 24 14 27 20 24C24 22 26 24 28 23" stroke-linecap="round"/>
+                            <circle cx="16" cy="11" r="4"/>
+                            <path d="M16 15V20" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-charcoal mb-3">The Soil</h3>
+                    <p class="text-xs uppercase tracking-[0.18em] text-sage mb-4">Mineral Foundation & Microbiome</p>
+                    <p class="text-sm text-charcoal/75 leading-relaxed font-light">
+                        Just as fertile soil depends on limestone to balance pH and deliver trace minerals, your internal terrain depends on a thriving gut microbiome and deep mineral replenishment.
+                    </p>
+                </div>
+
+                <!-- Pillar 02 -->
+                <div class="group bg-limestone/80 rounded-3xl p-8 md:p-10 border border-charcoal/5 hover:border-clay/30 transition-all duration-500 reveal" style="transition-delay: 120ms;">
+                    <div class="flex items-center justify-between mb-8">
+                        <span class="font-serif text-4xl text-clay/60 font-light">02</span>
+                        <svg class="w-8 h-8 text-sage" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <path d="M16 26C16 26 7 20 7 12C7 8 10 5 16 5C22 5 25 8 25 12C25 20 16 26 16 26Z"/>
+                            <path d="M16 5V26" stroke-linecap="round"/>
+                            <path d="M16 13L21 9" stroke-linecap="round"/>
+                            <path d="M16 17L11 13" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-charcoal mb-3">The Food</h3>
+                    <p class="text-xs uppercase tracking-[0.18em] text-sage mb-4">Nutrient-Dense Nourishment</p>
+                    <p class="text-sm text-charcoal/75 leading-relaxed font-light">
+                        Food is information for your cells. We honor seasonal, ancestral, whole-food nourishment that calms inflammation, stabilizes blood sugar, and honors your unique physiology.
+                    </p>
+                </div>
+
+                <!-- Pillar 03 -->
+                <div class="group bg-limestone/80 rounded-3xl p-8 md:p-10 border border-charcoal/5 hover:border-clay/30 transition-all duration-500 reveal" style="transition-delay: 240ms;">
+                    <div class="flex items-center justify-between mb-8">
+                        <span class="font-serif text-4xl text-clay/60 font-light">03</span>
+                        <svg class="w-8 h-8 text-sage" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <rect x="6" y="18" width="20" height="8" rx="1.5"/>
+                            <rect x="9" y="10" width="14" height="8" rx="1.5"/>
+                            <path d="M12 10L16 5L20 10" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl text-charcoal mb-3">The Building Material</h3>
+                    <p class="text-xs uppercase tracking-[0.18em] text-sage mb-4">Cellular Repair & Resilience</p>
+                    <p class="text-sm text-charcoal/75 leading-relaxed font-light">
+                        Limestone has built sanctuaries that stand for centuries. By rebuilding hormonal rhythms, mitochondrial energy, and immune resilience, we create health that truly lasts.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ROOT-CAUSE APPROACH (INTERACTIVE TABS) ==================== -->
+    <section id="approach" class="py-24 md:py-32 px-6 md:px-10 max-w-7xl mx-auto relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+            <p class="text-xs uppercase tracking-[0.25em] text-clay mb-4">The Root-Cause Lens</p>
+            <h2 class="font-serif text-4xl md:text-5xl font-light text-charcoal">
+                Looking beneath the <span class="italic">surface</span>
+            </h2>
+            <p class="text-sm md:text-base text-charcoal/70 mt-4 font-light">
+                Symptoms are signals, not flaws. Select an area below to explore how Choona investigates the underlying terrain.
+            </p>
+        </div>
+
+        <!-- Tab Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10 reveal" role="tablist">
+            <button data-tab="gut" class="approach-tab px-6 py-3 rounded-full text-xs uppercase tracking-[0.15em] transition-all duration-300 bg-charcoal text-limestone border border-charcoal">
+                Gut & Microbiome
+            </button>
+            <button data-tab="hormones" class="approach-tab px-6 py-3 rounded-full text-xs uppercase tracking-[0.15em] transition-all duration-300 bg-transparent text-charcoal/70 border border-charcoal/20 hover:border-clay hover:text-clay">
+                Hormonal Balance
+            </button>
+            <button data-tab="energy" class="approach-tab px-6 py-3 rounded-full text-xs uppercase tracking-[0.15em] transition-all duration-300 bg-transparent text-charcoal/70 border border-charcoal/20 hover:border-clay hover:text-clay">
+                Energy & Metabolic Health
+            </button>
+            <button data-tab="inflammation" class="approach-tab px-6 py-3 rounded-full text-xs uppercase tracking-[0.15em] transition-all duration-300 bg-transparent text-charcoal/70 border border-charcoal/20 hover:border-clay hover:text-clay">
+                Autoimmune & Inflammation
+            </button>
+        </div>
+
+        <!-- Tab Content Container -->
+        <div id="approach-content" class="bg-plaster/60 border border-charcoal/10 rounded-[28px] p-8 md:p-14 reveal">
+            <!-- Populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT MALIKA ==================== -->
+    <section id="about" class="py-24 md:py-32 px-6 md:px-10 bg-charcoal text-limestone relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+            <!-- Typographic / Monogram Portrait Placeholder -->
+            <div class="lg:col-span-5 reveal">
+                <div class="relative aspect-[4/5] rounded-3xl overflow-hidden border border-limestone/15 bg-gradient-to-b from-[#3A3D37] to-[#242622] p-10 flex flex-col justify-between">
+                    <div class="flex justify-between items-center text-[10px] uppercase tracking-[0.25em] text-limestone/50">
+                        <span>Founder & Practitioner</span>
+                        <span>Functional Nutrition</span>
+                    </div>
+                    <div class="text-center my-auto">
+                        <div class="w-28 h-28 mx-auto rounded-full border border-clay/60 flex items-center justify-center mb-6">
+                            <span class="font-serif text-5xl text-clay font-light italic">M</span>
+                        </div>
+                        <p class="font-serif text-3xl tracking-wide text-limestone">Malika</p>
+                        <p class="text-xs uppercase tracking-[0.22em] text-sage-light/70 mt-2">Choona Space</p>
+                    </div>
+                    <div class="text-center text-xs text-limestone/60 font-light italic border-t border-limestone/10 pt-5">
+                        Clinical lab insights · Ancestral wisdom
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bio Narrative -->
+            <div class="lg:col-span-7 space-y-6 reveal" style="transition-delay: 120ms;">
+                <p class="text-xs uppercase tracking-[0.25em] text-clay">About Malika</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-light leading-tight">
+                    Rooted in science, guided by the <span class="italic text-plaster">wisdom of the earth.</span>
+                </h2>
+                <p class="text-limestone/80 leading-relaxed font-light text-base md:text-lg">
+                    I founded Choona Space with a quiet conviction: true healing doesn’t come from chasing quick fixes or silencing symptoms. It comes from understanding the soil in which those symptoms grew.
+                </p>
+                <p class="text-limestone/70 leading-relaxed font-light text-sm md:text-base">
+                    As a functional nutritionist, I bridge modern clinical diagnostics—such as comprehensive stool, mineral, and hormone testing—with timeless, soil-to-table nourishment. Every body carries its own history and rhythm. My role is to sit with you, map out the pieces that have been overlooked, and help you build a resilient foundation for lifelong wellbeing.
+                </p>
+                <div class="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-limestone/15">
+                    <div>
+                        <p class="font-serif text-2xl text-clay">1:1</p>
+                        <p class="text-xs text-limestone/60 mt-1">Deep Root-Cause Care</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl text-clay">Lab-Led</p>
+                        <p class="text-xs text-limestone/60 mt-1">Functional Diagnostics</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl text-clay">Holistic</p>
+                        <p class="text-xs text-limestone/60 mt-1">Soil-to-Cell Nutrition</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== OFFERINGS / SERVICES ==================== -->
+    <section id="offerings" class="py-24 md:py-32 px-6 md:px-10 max-w-7xl mx-auto relative z-10">
+        <div class="max-w-2xl mb-16 reveal">
+            <p class="text-xs uppercase tracking-[0.25em] text-clay mb-4">Work Together</p>
+            <h2 class="font-serif text-4xl md:text-5xl font-light text-charcoal leading-tight">
+                Spaces designed for <span class="italic">deep restoration.</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+            <!-- Offering 1 -->
+            <div class="bg-limestone rounded-3xl p-9 border border-charcoal/10 flex flex-col justify-between hover:shadow-xl hover:shadow-charcoal/5 transition-all duration-500 reveal">
+                <div>
+                    <div class="text-[11px] uppercase tracking-[0.22em] text-sage mb-3">Single Deep Dive</div>
+                    <h3 class="font-serif text-3xl text-charcoal mb-4">The Foundation</h3>
+                    <p class="text-sm text-charcoal/70 leading-relaxed font-light mb-8">
+                        A comprehensive 1:1 root-cause assessment and functional lab review to bring clarity to stubborn symptoms and map your next steps.
+                    </p>
+                    <ul class="space-y-3 text-sm text-charcoal/80 font-light border-t border-charcoal/10 pt-6 mb-8">
+                        <li class="flex items-start gap-2.5"><span class="text-clay mt-0.5">•</span> 90-minute intake & health timeline</li>
+                        <li class="flex items-start gap-2.5"><span class="text-clay mt-0.5">•</span> Functional review of existing bloodwork</li>
+                        <li class="flex items-start gap-2.5"><span class="text-clay mt-0.5">•</span> Personalized nutrition & mineral protocol</li>
+                        <li class="flex items-start gap-2.5"><span class="text-clay mt-0.5">•</span> 30-day follow-up check-in</li>
+                    </ul>
+                </div>
+                <button onclick="openModal('The Foundation (1:1 Assessment)')" class="w-full py-3.5 rounded-full border border-charcoal text-charcoal text-xs uppercase tracking-[0.18em] hover:bg-charcoal hover:text-limestone transition-all duration-300">
+                    Inquire
+                </button>
+            </div>
+
+            <!-- Offering 2 (Featured) -->
+            <div class="bg-plaster rounded-3xl p-9 border border-clay/40 flex flex-col justify-between relative shadow-lg shadow-charcoal/5 reveal" style="transition-delay: 120ms;">
+                <span class="absolute top-6 right-6 text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-clay text-limestone">Signature</span>
+                <div>
+                    <div class="text-[11px] uppercase tracking-[0.22em] text-clay mb-3">3-Month Partnership</div>
+                    <h3 class="font-serif text-3xl text-charcoal mb-4">The Architecture</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed font-light mb-8">
+                        Our signature deep restoration program for complex gut, hormonal, metabolic, or autoimmune patterns requiring steady, layered support.
+                    </p>
+                    <ul class="space-y-3 text-sm text-charcoal/85 font-light border-t border-charcoal/10 pt-6 mb-8">
+                        <li class="flex items-start gap-2.5"><span class="text-clay mt-0.5">•</span> Bi-weekly 1:1 sessions over 12 weeks</li>
+                        <li class="flex items-start gap-2.5"><span class="text-clay mt-0.5">•</span> Targeted functional lab recommendations</li>
+                        <li class="flex items-start gap-2.5"><span class="text-clay mt-0.5">•</span> Phased gut, liver & cellular rebuilding</li>
+                        <li class="flex items-start gap-2.5"><span class="text-clay mt-0.5">•</span> Ongoing messaging support between calls</li>
+                    </ul>
+                </div>
+                <button onclick="openModal('The Architecture (3-Month Program)')" class="w-full py-3.5 rounded-full bg-clay text-limestone text-xs uppercase tracking-[0.18em] hover:bg-clay-dark transition-all duration-300">
+                    Inquire
+                </button>
+            </div>
+
+            <!-- Offering 3 -->
+            <div class="bg-limestone rounded-3xl p-9 border border-charcoal/10 flex flex-col justify-between hover:shadow-xl hover:shadow-charcoal/5 transition-all duration-500 reveal" style="transition-delay: 240ms;">
+                <div>
+                    <div class="text-[11px] uppercase tracking-[0.22em] text-sage mb-3">Guided Consultation</div>
+                    <h3 class="font-serif text-3xl text-charcoal mb-4">The Seasonal Reset</h3>
+                    <p class="text-sm text-charcoal/70 leading-relaxed font-light mb-8">
+                        A gentle, guided gut and mineral nourishment consultation aligned with the rhythms of the season to restore digestion and energy.
+                    </p>
+                    <ul class="space-y-3 text-sm text-charcoal/80 font-light border-t border-charcoal/10 pt-6 mb-8">
+                        <li class="flex items-start gap-2.5"><span class="text-clay mt-0.5">•</span> 60-minute seasonal alignment session</li>
+                        <li class="flex items-start gap-2.5"><span class="text-clay mt-0.5">•</span> Mineral-rich whole-food meal framework</li>
+                        <li class="flex items-start gap-2.5"><span class="text-clay mt-0.5">•</span> Herbal & lifestyle rhythm rituals</li>
+                        <li class="flex items-start gap-2.5"><span class="text-clay mt-0.5">•</span> Curated seasonal grocery & recipe guide</li>
+                    </ul>
+                </div>
+                <button onclick="openModal('The Seasonal Reset')" class="w-full py-3.5 rounded-full border border-charcoal text-charcoal text-xs uppercase tracking-[0.18em] hover:bg-charcoal hover:text-limestone transition-all duration-300">
+                    Inquire
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TESTIMONIAL / REFLECTION QUOTE ==================== -->
+    <section class="py-24 md:py-32 px-6 md:px-10 limewash-surface border-t border-charcoal/5 relative z-10">
+        <div class="max-w-3xl mx-auto text-center reveal">
+            <svg class="w-8 h-8 mx-auto text-clay/60 mb-8" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.192 15.757c0-.88-.23-1.618-.69-2.217-.326-.412-.768-.683-1.327-.812-.55-.128-1.07-.137-1.54-.028-.16-.95.1-1.956.76-3.022.66-1.065 1.515-1.867 2.558-2.403L9.373 5c-.8.396-1.56.898-2.26 1.505-.71.607-1.34 1.305-1.9 2.094s-.98 1.68-1.25 2.69-.346 2.04-.217 3.1c.168 1.4.62 2.52 1.356 3.35.735.84 1.652 1.26 2.748 1.26.965 0 1.766-.29 2.4-.878.628-.576.94-1.365.94-2.368l.002.003zm9.124 0c0-.88-.23-1.618-.69-2.217-.326-.42-.77-.692-1.327-.817-.56-.124-1.074-.13-1.54-.022-.16-.94.09-1.95.75-3.02.66-1.06 1.514-1.86 2.557-2.4L18.49 5c-.8.396-1.555.898-2.26 1.505-.708.607-1.34 1.305-1.894 2.094-.556.79-.97 1.68-1.24 2.69-.273 1-.345 2.04-.217 3.1.165 1.4.615 2.52 1.35 3.35.732.833 1.646 1.25 2.742 1.25.967 0 1.768-.29 2.402-.876.627-.576.942-1.365.942-2.368v.01z"/>
+            </svg>
+            <blockquote class="font-serif italic text-3xl md:text-4xl text-charcoal leading-relaxed font-light">
+                “Working with Malika felt like coming home to my body. For the first time in years, I wasn’t handed another restriction—I was given understanding, calm, and a true foundation to rebuild from.”
+            </blockquote>
+            <p class="mt-8 text-xs uppercase tracking-[0.25em] text-sage">— Aisha R., The Architecture Client</p>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER & CONTACT ANCHOR ==================== -->
+    <footer id="contact" class="bg-charcoal text-limestone pt-20 pb-12 px-6 md:px-10 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-10 pb-16 border-b border-limestone/15">
+                <div class="space-y-4 max-w-md">
+                    <span class="font-serif text-3xl tracking-[0.22em] text-limestone block">CHOONA</span>
+                    <p class="text-sm text-limestone/65 font-light leading-relaxed">
+                        A serene space for root-cause functional nutrition, mineral replenishment, and soil-to-cell wellbeing.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="openModal('Discovery Call')" class="px-8 py-3.5 rounded-full bg-clay text-limestone text-xs uppercase tracking-[0.18em] hover:bg-clay-dark transition-all duration-300">
+                        Book a Discovery Call
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-10 flex flex-col sm:flex-row justify-between items-center gap-6 text-xs text-limestone/50">
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="#philosophy" class="hover:text-limestone transition-colors">Philosophy</a>
+                    <a href="#approach" class="hover:text-limestone transition-colors">Approach</a>
+                    <a href="#about" class="hover:text-limestone transition-colors">About Malika</a>
+                    <a href="#offerings" class="hover:text-limestone transition-colors">Offerings</a>
+                </div>
+                <p>© 2026 Choona Space by Malika. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INQUIRY / BOOKING MODAL ==================== -->
+    <div id="inquiry-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg bg-limestone rounded-[28px] p-8 md:p-10 shadow-2xl border border-charcoal/10 max-h-[92vh] overflow-y-auto">
+            <!-- Close Button -->
+            <button onclick="closeModal()" aria-label="Close modal" class="absolute top-6 right-6 p-2 text-charcoal/60 hover:text-clay transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Form State -->
+            <div id="modal-form-container">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-clay mb-2">Begin Your Inquiry</p>
+                <h3 class="font-serif text-3xl text-charcoal mb-2">Welcome to Choona</h3>
+                <p class="text-sm text-charcoal/70 font-light mb-6">
+                    Share a little about what you are experiencing. Malika personally responds within 2 business days.
+                </p>
+
+                <form id="inquiry-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-xs uppercase tracking-[0.15em] text-charcoal/70 mb-1.5">Full Name</label>
+                        <input type="text" id="name" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-plaster/50 border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-clay transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-xs uppercase tracking-[0.15em] text-charcoal/70 mb-1.5">Email Address</label>
+                        <input type="email" id="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-plaster/50 border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-clay transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="focus" class="block text-xs uppercase tracking-[0.15em] text-charcoal/70 mb-1.5">Focus Area / Offering</label>
+                        <select id="focus" class="w-full px-4 py-3 rounded-xl bg-plaster/50 border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-clay transition-colors">
+                            <option value="Discovery Call">Book a Discovery Call</option>
+                            <option value="The Foundation (1:1 Assessment)">The Foundation (1:1 Assessment)</option>
+                            <option value="The Architecture (3-Month Program)">The Architecture (3-Month Program)</option>
+                            <option value="The Seasonal Reset">The Seasonal Reset</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-xs uppercase tracking-[0.15em] text-charcoal/70 mb-1.5">Your Story</label>
+                        <textarea id="message" rows="3" placeholder="Tell me briefly about your symptoms or goals..." class="w-full px-4 py-3 rounded-xl bg-plaster/50 border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-clay transition-colors resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full mt-2 py-3.5 rounded-full bg-charcoal text-limestone text-xs uppercase tracking-[0.18em] hover:bg-clay transition-all duration-300">
+                        Send Inquiry
+                    </button>
+                </form>
+            </div>
+
+            <!-- Confirmation State -->
+            <div id="modal-success" class="hidden text-center py-8 space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-full bg-sage/15 text-sage flex items-center justify-center">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                </div>
+                <h3 class="font-serif text-3xl text-charcoal">Thank you for reaching out.</h3>
+                <p class="text-sm text-charcoal/70 font-light max-w-sm mx-auto leading-relaxed">
+                    Your note has been received at Choona Space. Malika will be in touch soon with next steps for your discovery call.
+                </p>
+                <button onclick="closeModal()" class="mt-4 px-8 py-3 rounded-full border border-charcoal/25 text-xs uppercase tracking-[0.16em] text-charcoal hover:border-clay hover:text-clay transition-colors">
+                    Return to Space
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Root-Cause Approach Data
+        const approachData = {
+            gut: {
+                title: "Gut & Microbiome",
+                subtitle: "Rebuilding the internal soil",
+                symptoms: ["Persistent bloating & gas", "Food sensitivities", "Sluggish or irregular digestion", "Skin flare-ups & brain fog"],
+                lens: "The gut is your body's primary ecosystem. Rather than relying on endless elimination diets, we investigate stomach acid levels, enzyme output, dysbiosis, and intestinal barrier integrity.",
+                choonaWay: "Using targeted stool insights and soothing, mineral-rich whole foods, we calm irritation, re-seed beneficial diversity, and restore digestive confidence."
+            },
+            hormones: {
+                title: "Hormonal Balance",
+                subtitle: "Restoring natural rhythm & flow",
+                symptoms: ["Irregular or painful cycles", "PMS, mood shifts & acne", "Post-pill transitions", "Perimenopause & thyroid sluggishness"],
+                lens: "Hormones do not operate in isolation. We look upstream at blood sugar stability, liver detoxification pathways, mineral depletion, and nervous system stress.",
+                choonaWay: "We anchor your circadian rhythm, support gentle estrogen metabolism, and nourish your adrenal and thyroid foundations through targeted food and lifestyle rituals."
+            },
+            energy: {
+                title: "Energy & Metabolic Health",
+                subtitle: "Steady, sustainable vitality",
+                symptoms: ["Afternoon energy crashes", "Cravings for sugar or caffeine", "Stubborn weight changes", "Unrefreshing sleep"],
+                lens: "Fatigue is often a cellular fuel problem. We assess insulin sensitivity, iron and B-vitamin status, mineral ratios, and mitochondrial resilience.",
+                choonaWay: "Through balanced protein-and-mineral meals and gentle movement, we shift your body out of survival mode and into steady, grounded energy all day."
+            },
+            inflammation: {
+                title: "Autoimmune & Inflammation",
+                subtitle: "Calming the immune terrain",
+                symptoms: ["Joint stiffness & aches", "Chronic fatigue or flare-ups", "Hashimoto's or autoimmune patterns", "Heightened stress reactivity"],
+                lens: "Autoimmunity is a sign of an overwhelmed immune system asking for safety. We explore hidden triggers across gut permeability, chronic stress, and micronutrient gaps.",
+                choonaWay: "We create a calm, anti-inflammatory foundation that lowers your total body burden and supports long-term immune regulation."
+            }
+        };
+
+        const approachContainer = document.getElementById('approach-content');
+        const tabButtons = document.querySelectorAll('.approach-tab');
+
+        function renderApproachTab(key) {
+            const data = approachData[key];
+            approachContainer.innerHTML = `
+                <div class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-5 space-y-4">
+                        <p class="text-[11px] uppercase tracking-[0.22em] text-clay">${data.subtitle}</p>
+                        <h3 class="font-serif text-3xl md:text-4xl text-charcoal font-light">${data.title}</h3>
+                        <div class="pt-4">
+                            <p class="text-xs uppercase tracking-[0.18em] text-sage mb-3">Common Signals</p>
+                            <ul class="space-y-2 text-sm text-charcoal/80 font-light">
+                                ${data.symptoms.map(s => `<li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-clay/70"></span>${s}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 lg:border-l lg:border-charcoal/10 lg:pl-10">
+                        <div class="bg-limestone/80 p-6 rounded-2xl border border-charcoal/5">
+                            <h4 class="font-serif text-xl text-charcoal mb-2">The Root-Cause Lens</h4>
+                            <p class="text-sm text-charcoal/75 leading-relaxed font-light">${data.lens}</p>
+                        </div>
+                        <div class="bg-limestone/80 p-6 rounded-2xl border border-charcoal/5">
+                            <h4 class="font-serif text-xl text-charcoal mb-2">The Choona Approach</h4>
+                            <p class="text-sm text-charcoal/75 leading-relaxed font-light">${data.choonaWay}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => {
+                    b.classList.remove('bg-charcoal', 'text-limestone', 'border-charcoal');
+                    b.classList.add('bg-transparent', 'text-charcoal/70', 'border-charcoal/20');
+                });
+                btn.classList.add('bg-charcoal', 'text-limestone', 'border-charcoal');
+                btn.classList.remove('bg-transparent', 'text-charcoal/70', 'border-charcoal/20');
+                renderApproachTab(btn.dataset.tab);
+            });
+        });
+
+        // Initial Tab Render
+        renderApproachTab('gut');
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('inquiry-modal');
+        const formContainer = document.getElementById('modal-form-container');
+        const successContainer = document.getElementById('modal-success');
+        const focusSelect = document.getElementById('focus');
+
+        function openModal(selectedFocus) {
+            formContainer.classList.remove('hidden');
+            successContainer.classList.add('hidden');
+            if (selectedFocus) {
+                focusSelect.value = selectedFocus;
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            document.getElementById('inquiry-form').reset();
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            formContainer.classList.add('hidden');
+            successContainer.classList.remove('hidden');
+        }
+
+        // Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
